@@ -108,14 +108,14 @@ func run(target, outName string, depth, timeoutSec int, userAgent string) error 
 				ext := strings.TrimPrefix(strings.ToLower(filepath.Ext(u.Path)), ".")
 
 				if isSupported(ext) {
-					found[ext][abs] = struct{}{}
+    			found[ext][abs] = struct{}{}
 				} else {
-					if u.Scheme == "http" || u.Scheme == "https" {
-						outros[abs] = struct{}{}
-					}
-					if level < depth && u.Host == baseURL.Host && !isStaticAsset(u.Path) {
-						next = append(next, abs)
-					}
+    			if (u.Scheme == "http" || u.Scheme == "https") && !isStaticAsset(u.Path) {
+        		outros[abs] = struct{}{}
+    			}
+    			if level < depth && u.Host == baseURL.Host && !isStaticAsset(u.Path) {
+        		next = append(next, abs)
+    			}
 				}
 			}
 		}
@@ -234,7 +234,12 @@ func isSupported(ext string) bool {
 
 func isStaticAsset(p string) bool {
 	lower := strings.ToLower(p)
-	for _, s := range []string{".jpg", ".jpeg", ".png", ".gif", ".css", ".svg", ".ico", ".woff", ".woff2", ".ttf"} {
+	ignorar := []string{
+		".css", ".png", ".jpg", ".jpeg",
+		".gif", ".svg", ".ico",
+		".woff", ".woff2", ".ttf",
+	}
+	for _, s := range ignorar {
 		if strings.HasSuffix(lower, s) {
 			return true
 		}
