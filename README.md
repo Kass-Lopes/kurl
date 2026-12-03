@@ -3,23 +3,15 @@
 Ferramenta CLI em Go para extrair links (.js, .txt, .php, .json, .aspx)
 de um site e salvar em arquivos separados por extensão.
 
-## Build
+## Instalação
 
-    go build -o kurl main.go
+### Via `go install` (recomendado)
 
-## Uso
+```bash
+go install github.com/Kass-Lopes/kurl@latest
+```
 
-    ./kurl -d https://exemplo.com -o nome.txt
-
-Isso gera (para cada extensão encontrada):
-
-    nome-js.txt
-    nome-txt.txt
-    nome-php.txt
-    nome-html.txt
-    nome-aspx.txt
-
-Se uma extensão não tiver links, o arquivo correspondente **não** é criado.
+Se uma extensão não tiver links, o arquivo correspondente é criado em [nome]-outros.txt.
 
 ## Flags
 
@@ -33,7 +25,7 @@ Se uma extensão não tiver links, o arquivo correspondente **não** é criado.
 ## Exemplos
 
     # Só a página inicial
-    ./kurl -d https://google.com -o google.txt
+    kurl -d https://google.com -o google.txt
 
     # Rastrear até 2 níveis
     ./kurl -d https://exemplo.com -o ex -depth 2
